@@ -1,0 +1,568 @@
+<section class="dc-tool" aria-labelledby="dc-title">
+  <style>
+    .dc-tool {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1d2b36;
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+    .dc-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(22, 42, 63, 0.12);
+      padding: 24px;
+      border: 1px solid #e7eef4;
+      animation: dc-fade-in 0.4s ease;
+    }
+    .dc-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      color: #0c2537;
+    }
+    .dc-header p {
+      margin: 0 0 20px;
+      color: #4d5e6b;
+      line-height: 1.6;
+    }
+    .dc-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .dc-tab {
+      flex: 1 1 180px;
+      border: 1px solid #d7e2ea;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: #f7fafc;
+      color: #1f3b4d;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .dc-tab[aria-selected="true"] {
+      background: linear-gradient(135deg, #1f8ac0, #2bb673);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(43, 182, 115, 0.28);
+    }
+    .dc-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .dc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dc-field label {
+      font-weight: 600;
+      color: #1f3b4d;
+    }
+    .dc-field input {
+      border: 1px solid #cfdbe5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dc-field input:focus {
+      outline: none;
+      border-color: #2bb673;
+      box-shadow: 0 0 0 3px rgba(43, 182, 115, 0.2);
+    }
+    .dc-field input[readonly] {
+      background: #f5f8fb;
+    }
+    .dc-panel {
+      display: none;
+      animation: dc-slide-up 0.3s ease;
+    }
+    .dc-panel.is-active {
+      display: block;
+    }
+    .dc-status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f0f6ff;
+      border: 1px solid #d2e6ff;
+      color: #1b4e7a;
+      font-size: 0.95rem;
+    }
+    .dc-status.is-error {
+      background: #fff4f4;
+      border-color: #f2c2c2;
+      color: #9b2c2c;
+    }
+    .dc-output {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f8fbff;
+      border: 1px solid #dbe8f3;
+    }
+    .dc-output h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #0c2537;
+    }
+    .dc-output p {
+      margin: 0;
+      font-weight: 600;
+      color: #1f3b4d;
+    }
+    .dc-faq {
+      margin-top: 28px;
+    }
+    .dc-faq h3 {
+      margin-bottom: 12px;
+      color: #0c2537;
+    }
+    .dc-faq-item {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f7fafc;
+      border: 1px solid #e2ecf3;
+    }
+    .dc-faq-item h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #163247;
+    }
+    .dc-faq-item p {
+      margin: 0;
+      color: #4d5e6b;
+      line-height: 1.6;
+    }
+    .dc-footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5d6c77;
+    }
+    .dc-footer a {
+      color: #1f8ac0;
+      text-decoration: none;
+    }
+    .dc-footer a:hover {
+      text-decoration: underline;
+    }
+    @keyframes dc-fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dc-slide-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      .dc-card {
+        padding: 18px;
+      }
+      .dc-header h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+
+  <div class="dc-card">
+    <header class="dc-header">
+      <h2 id="dc-title">Date Converter Tool: AD ↔ BS (Nepali Calendar)</h2>
+      <p>
+        Convert English (Gregorian/AD) dates to Nepali Bikram Sambat (BS) and back instantly.
+        This tool is ideal for students, government forms, and daily use in Nepal where both calendars are common.
+      </p>
+    </header>
+
+    <nav class="dc-tabs" role="tablist" aria-label="Date conversion tabs">
+      <button class="dc-tab" type="button" role="tab" aria-selected="true" aria-controls="ad-to-bs-panel" id="ad-to-bs-tab">
+        AD → BS
+      </button>
+      <button class="dc-tab" type="button" role="tab" aria-selected="false" aria-controls="bs-to-ad-panel" id="bs-to-ad-tab">
+        BS → AD
+      </button>
+    </nav>
+
+    <div id="ad-to-bs-panel" class="dc-panel is-active" role="tabpanel" aria-labelledby="ad-to-bs-tab">
+      <div class="dc-grid">
+        <div class="dc-field">
+          <label for="ad-year">AD Year</label>
+          <input id="ad-year" type="number" inputmode="numeric" placeholder="2026" min="1943" max="2033" aria-describedby="ad-help">
+        </div>
+        <div class="dc-field">
+          <label for="ad-month">AD Month</label>
+          <input id="ad-month" type="number" inputmode="numeric" placeholder="1" min="1" max="12">
+        </div>
+        <div class="dc-field">
+          <label for="ad-day">AD Day</label>
+          <input id="ad-day" type="number" inputmode="numeric" placeholder="15" min="1" max="31">
+        </div>
+      </div>
+      <div class="dc-output">
+        <h3>Converted BS Date</h3>
+        <p id="bs-output">Enter an AD date to see the BS result.</p>
+      </div>
+      <div id="ad-status" class="dc-status" aria-live="polite">Tip: Start typing any AD date to convert instantly.</div>
+    </div>
+
+    <div id="bs-to-ad-panel" class="dc-panel" role="tabpanel" aria-labelledby="bs-to-ad-tab">
+      <div class="dc-grid">
+        <div class="dc-field">
+          <label for="bs-year">BS Year</label>
+          <input id="bs-year" type="number" inputmode="numeric" placeholder="2083" min="2000" max="2090">
+        </div>
+        <div class="dc-field">
+          <label for="bs-month">BS Month</label>
+          <input id="bs-month" type="number" inputmode="numeric" placeholder="1" min="1" max="12">
+        </div>
+        <div class="dc-field">
+          <label for="bs-day">BS Day</label>
+          <input id="bs-day" type="number" inputmode="numeric" placeholder="1" min="1" max="32">
+        </div>
+      </div>
+      <div class="dc-output">
+        <h3>Converted AD Date</h3>
+        <p id="ad-output">Enter a BS date to see the AD result.</p>
+      </div>
+      <div id="bs-status" class="dc-status" aria-live="polite">Tip: Enter BS dates to get the exact AD equivalent.</div>
+    </div>
+
+    <section class="dc-faq" aria-label="Frequently asked questions">
+      <h3>FAQ: AD and BS Date Conversion</h3>
+      <div class="dc-faq-item">
+        <h4>What is the difference between AD and BS?</h4>
+        <p>
+          AD (Anno Domini) uses the Gregorian calendar used worldwide, while BS (Bikram Sambat) is the
+          official Nepali calendar used in Nepal for documents, festivals, and public records.
+        </p>
+      </div>
+      <div class="dc-faq-item">
+        <h4>Is this Nepali date converter accurate?</h4>
+        <p>
+          Yes. The conversion uses the official Nepali calendar data (2000–2090 BS) for precise results.
+        </p>
+      </div>
+      <div class="dc-faq-item">
+        <h4>Can I use this tool on mobile?</h4>
+        <p>
+          Absolutely. The interface is mobile-first with large inputs and quick conversion on every change.
+        </p>
+      </div>
+    </section>
+
+    <div class="dc-footer">
+      For more helpful tools, visit
+      <a href="https://tools.madankc.com.np/2026/02/password-generator.html" target="_blank" rel="noopener noreferrer">
+        this password generator
+      </a>.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var tabs = document.querySelectorAll(".dc-tab");
+      var panels = document.querySelectorAll(".dc-panel");
+      var adInputs = {
+        year: document.getElementById("ad-year"),
+        month: document.getElementById("ad-month"),
+        day: document.getElementById("ad-day")
+      };
+      var bsInputs = {
+        year: document.getElementById("bs-year"),
+        month: document.getElementById("bs-month"),
+        day: document.getElementById("bs-day")
+      };
+      var bsOutput = document.getElementById("bs-output");
+      var adOutput = document.getElementById("ad-output");
+      var adStatus = document.getElementById("ad-status");
+      var bsStatus = document.getElementById("bs-status");
+
+      var bsData = {
+        2000: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2001: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2002: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2003: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2004: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2005: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2006: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2007: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2008: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 29, 31],
+        2009: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2010: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2011: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2012: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2013: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2014: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2015: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2016: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2017: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2018: [31, 32, 31, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2019: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2020: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2021: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2022: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 30],
+        2023: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2024: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2025: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2026: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2027: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2028: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2029: [31, 31, 32, 31, 32, 30, 30, 29, 30, 29, 30, 30],
+        2030: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2031: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2032: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2033: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2034: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2035: [30, 32, 31, 32, 31, 31, 29, 30, 30, 29, 29, 31],
+        2036: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2037: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2038: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2039: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2040: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2041: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2042: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2043: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2044: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2045: [31, 32, 31, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2046: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2047: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2048: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2049: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2050: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2051: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2052: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2053: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2054: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2055: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2056: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2057: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2058: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2059: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2060: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2061: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2062: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2063: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2064: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2065: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2066: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2067: [31, 32, 31, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2068: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2069: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2070: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2071: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2072: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2073: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2074: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2075: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2076: [30, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
+        2077: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2078: [31, 31, 32, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2079: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2080: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2081: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2082: [31, 32, 31, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2083: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2084: [31, 31, 31, 32, 31, 31, 29, 30, 30, 29, 30, 30],
+        2085: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2086: [31, 32, 31, 32, 31, 30, 30, 29, 30, 29, 30, 30],
+        2087: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
+        2088: [31, 31, 31, 32, 31, 31, 30, 29, 30, 29, 30, 30],
+        2089: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+        2090: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31]
+      };
+
+      var baseAd = { year: 1943, month: 4, day: 14 };
+      var baseBs = { year: 2000, month: 1, day: 1 };
+
+      function setActiveTab(targetId) {
+        tabs.forEach(function (tab) {
+          var isActive = tab.getAttribute("aria-controls") === targetId;
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.id === targetId);
+        });
+      }
+
+      function pad(number) {
+        return number < 10 ? "0" + number : String(number);
+      }
+
+      function adToDays(adDate) {
+        var utcDate = Date.UTC(adDate.year, adDate.month - 1, adDate.day);
+        var utcBase = Date.UTC(baseAd.year, baseAd.month - 1, baseAd.day);
+        return Math.floor((utcDate - utcBase) / 86400000);
+      }
+
+      function bsToDays(bsDate) {
+        var total = 0;
+        for (var year = baseBs.year; year < bsDate.year; year += 1) {
+          if (!bsData[year]) {
+            return null;
+          }
+          total += bsData[year].reduce(function (sum, days) { return sum + days; }, 0);
+        }
+        var months = bsData[bsDate.year];
+        for (var m = 0; m < bsDate.month - 1; m += 1) {
+          total += months[m];
+        }
+        total += bsDate.day - 1;
+        return total;
+      }
+
+      function daysToBs(days) {
+        var year = baseBs.year;
+        var month = baseBs.month;
+        var day = baseBs.day;
+        var remaining = days;
+
+        while (remaining > 0) {
+          var months = bsData[year];
+          if (!months) {
+            return null;
+          }
+          for (var i = 0; i < months.length; i += 1) {
+            var daysInMonth = months[i];
+            if (remaining < daysInMonth) {
+              month = i + 1;
+              day = remaining + 1;
+              return { year: year, month: month, day: day };
+            }
+            remaining -= daysInMonth;
+          }
+          year += 1;
+        }
+        return { year: year, month: month, day: day };
+      }
+
+      function daysToAd(days) {
+        var utcBase = Date.UTC(baseAd.year, baseAd.month - 1, baseAd.day);
+        var target = new Date(utcBase + days * 86400000);
+        return { year: target.getUTCFullYear(), month: target.getUTCMonth() + 1, day: target.getUTCDate() };
+      }
+
+      function isValidAd(adDate) {
+        var test = new Date(Date.UTC(adDate.year, adDate.month - 1, adDate.day));
+        return test.getUTCFullYear() === adDate.year &&
+          test.getUTCMonth() + 1 === adDate.month &&
+          test.getUTCDate() === adDate.day;
+      }
+
+      function isValidBs(bsDate) {
+        var months = bsData[bsDate.year];
+        if (!months || bsDate.month < 1 || bsDate.month > 12) {
+          return false;
+        }
+        var maxDay = months[bsDate.month - 1];
+        return bsDate.day >= 1 && bsDate.day <= maxDay;
+      }
+
+      function formatDate(dateObj) {
+        return dateObj.year + "-" + pad(dateObj.month) + "-" + pad(dateObj.day);
+      }
+
+      function handleAdInput() {
+        var adDate = {
+          year: parseInt(adInputs.year.value, 10),
+          month: parseInt(adInputs.month.value, 10),
+          day: parseInt(adInputs.day.value, 10)
+        };
+        if (!adDate.year || !adDate.month || !adDate.day) {
+          bsOutput.textContent = "Enter an AD date to see the BS result.";
+          adStatus.textContent = "Tip: Start typing any AD date to convert instantly.";
+          adStatus.classList.remove("is-error");
+          return;
+        }
+        if (!isValidAd(adDate)) {
+          bsOutput.textContent = "Invalid AD date.";
+          adStatus.textContent = "Please enter a valid Gregorian date.";
+          adStatus.classList.add("is-error");
+          return;
+        }
+        var days = adToDays(adDate);
+        if (days < 0) {
+          bsOutput.textContent = "Date is out of supported range.";
+          adStatus.textContent = "Supported AD range starts from 1943-04-14.";
+          adStatus.classList.add("is-error");
+          return;
+        }
+        var bsDate = daysToBs(days);
+        if (!bsDate) {
+          bsOutput.textContent = "Date is out of supported range.";
+          adStatus.textContent = "Supported BS range is 2000–2090.";
+          adStatus.classList.add("is-error");
+          return;
+        }
+        bsOutput.textContent = formatDate(bsDate);
+        adStatus.textContent = "Converted successfully.";
+        adStatus.classList.remove("is-error");
+      }
+
+      function handleBsInput() {
+        var bsDate = {
+          year: parseInt(bsInputs.year.value, 10),
+          month: parseInt(bsInputs.month.value, 10),
+          day: parseInt(bsInputs.day.value, 10)
+        };
+        if (!bsDate.year || !bsDate.month || !bsDate.day) {
+          adOutput.textContent = "Enter a BS date to see the AD result.";
+          bsStatus.textContent = "Tip: Enter BS dates to get the exact AD equivalent.";
+          bsStatus.classList.remove("is-error");
+          return;
+        }
+        if (!isValidBs(bsDate)) {
+          adOutput.textContent = "Invalid BS date.";
+          bsStatus.textContent = "Please enter a valid Nepali BS date.";
+          bsStatus.classList.add("is-error");
+          return;
+        }
+        var days = bsToDays(bsDate);
+        if (days === null) {
+          adOutput.textContent = "Date is out of supported range.";
+          bsStatus.textContent = "Supported BS range is 2000–2090.";
+          bsStatus.classList.add("is-error");
+          return;
+        }
+        var adDate = daysToAd(days);
+        adOutput.textContent = formatDate(adDate);
+        bsStatus.textContent = "Converted successfully.";
+        bsStatus.classList.remove("is-error");
+      }
+
+      function addInputListeners(inputs, handler) {
+        Object.keys(inputs).forEach(function (key) {
+          inputs[key].addEventListener("input", handler);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setActiveTab(tab.getAttribute("aria-controls"));
+        });
+      });
+
+      addInputListeners(adInputs, handleAdInput);
+      addInputListeners(bsInputs, handleBsInput);
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "AD to BS Date Converter",
+      "applicationCategory": "CalculatorApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NPR" },
+      "description": "Instantly convert between AD (Gregorian) and BS (Nepali Bikram Sambat) dates with accurate calendar data."
+    }
+  </script>
+</section>
